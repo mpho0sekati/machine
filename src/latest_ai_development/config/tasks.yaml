@@ -1,0 +1,41 @@
+planning_task:
+  description: >
+    Create a focused development plan for {topic} for {current_year}.
+    Include architecture decisions, implementation phases, tools, and milestones.
+  expected_output: >
+    A markdown plan with:
+    - objectives
+    - architecture outline
+    - phased implementation steps
+    - tooling stack
+    - timeline
+    - success metrics
+  agent: our_agent
+
+qa_task:
+  description: >
+    Review the proposed development plan and produce a quality gate report.
+    Identify risks, missing requirements, and concrete fixes.
+  expected_output: >
+    A markdown QA review containing:
+    - top risks
+    - assumptions to verify
+    - test strategy
+    - release readiness checklist
+    - recommended final plan updates
+  agent: qa_agent
+
+backend_codegen_task:
+  description: >
+    Using the plan and QA review, generate a backend API implementation package for {topic}.
+    The package must include API structure, endpoints, data models, and test approach.
+    Keep decisions pragmatic for {current_year}.
+  expected_output: >
+    A markdown implementation dossier with:
+    - file tree
+    - endpoint list
+    - request/response schemas
+    - implementation notes
+    - test plan
+    - deployment notes
+  agent: coder_agent

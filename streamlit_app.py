@@ -1,6 +1,11 @@
+import os
 from pathlib import Path
 
 import streamlit as st
+
+# Streamlit runs user code in a worker thread; disable telemetry signal handlers.
+os.environ.setdefault("CREWAI_DISABLE_TELEMETRY", "true")
+os.environ.setdefault("OTEL_SDK_DISABLED", "true")
 
 from latest_ai_development.main import kickoff_with_topic
 
@@ -38,4 +43,3 @@ if show_files:
             st.code(path.read_text(encoding="utf-8"), language="markdown")
         else:
             st.info(f"{name} not found yet.")
-

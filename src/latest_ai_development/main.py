@@ -13,17 +13,23 @@ warnings.filterwarnings("ignore", category=SyntaxWarning, module="pysbd")
 # Replace with inputs you want to test with, it will automatically
 # interpolate any tasks and agents information
 
+def kickoff_with_topic(topic: str):
+    """
+    Kickoff helper used by CLI and Streamlit.
+    """
+    inputs = {
+        "topic": topic,
+        "current_year": str(datetime.now().year),
+    }
+    return LatestAiDevelopment().crew().kickoff(inputs=inputs)
+
+
 def run():
     """
     Run the crew.
     """
-    inputs = {
-        'topic': 'AI LLMs',
-        'current_year': str(datetime.now().year)
-    }
-
     try:
-        LatestAiDevelopment().crew().kickoff(inputs=inputs)
+        kickoff_with_topic("AI LLMs")
     except Exception as e:
         raise Exception(f"An error occurred while running the crew: {e}")
 
